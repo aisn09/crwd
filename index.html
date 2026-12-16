@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CRWD Setup</title>
+<style>
+body{margin:0;background:#f4f5f7;color:#1b1f24;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+main{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:8px 0 12px}
+h2{font-size:1.15rem;margin:22px 0 8px}
+.card{background:#fff;border-left:6px solid #1f6feb;border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card p{margin:6px 0;font-size:1.1rem;font-weight:600}
+.updated{color:#57606a;font-size:.92rem;margin:8px 0 0}
+img.chart{display:block;width:100%;height:auto;background:#fff;border:1px solid #d0d7de;border-radius:8px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7de;border-radius:8px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #e6e8eb;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.v{font-weight:600;white-space:nowrap}
+ol.steps{padding-left:22px;margin:6px 0}
+ol.steps li{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 12px;margin:8px 0}
+ol.steps li strong{display:block;margin-bottom:4px}
+ul.exits{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 12px 10px 32px;margin:6px 0}
+ul.exits li{margin:5px 0}
+.next{background:#fff8e6;border:1px solid #e3c56a;border-radius:8px;padding:12px 14px}
+footer{margin:26px 0 10px;color:#57606a;font-size:.9rem;text-align:center}
+@media (max-width:520px){td.v{white-space:normal}main{padding:10px}}
+</style></head><body><main>
+<h1>CRWD Setup</h1>
+<section class="card">
+<p>No trade right now. CRWD closed at $231.75.</p>
+<p>Put setup: if CRWD rises to $235.47, buy a put 1 strike out of the money (Dec 31, 2026 235 put), at the mid.</p>
+<div class="updated">Updated Tue Dec 15, 2026 close, $231.75</div>
+</section>
+<h2>Chart</h2>
+<img class="chart" src="chart.png?v=2026-12-15" alt="CRWD chart with setup lines">
+<h2>Levels</h2><table>
+<tr><td>Entry (limit 1, half size)</td><td class="v">$235.47</td></tr>
+<tr><td>Arm: place the order when CRWD is within $1</td><td class="v">$234.47</td></tr>
+<tr><td>Limit 2 (optional, other half)</td><td class="v">$242.53</td></tr>
+<tr><td>Stop</td><td class="v">Exit if CRWD closes the week above 253.5</td></tr>
+<tr><td>Hard stop</td><td class="v">Exit if CRWD trades up to $261.11</td></tr>
+<tr><td>T1</td><td class="v">$222.00</td></tr>
+<tr><td>T2</td><td class="v">$212.00</td></tr>
+<tr><td>Final target</td><td class="v">$190.00</td></tr>
+</table>
+<h2>TradeStation steps</h2>
+<ol class="steps">
+<li><strong>Leg 1 (half of your planned size)</strong>Action: Buy to Open. Type: Put. Expiration: Dec 31, 2026 (if armed by Wed Dec 23; if armed later, use a listed expiry about 2 weeks out). Strike: 235 put, the first listed strike below $235.47 (check the chain). Order type: Limit, at the bid/ask mid when CRWD reaches $235.47 (last quote $11.20 / $14.50, mid $12.85; refresh it when you place the order). Activation Rule: CRWD stock at or above $234.47. Duration: Day.</li>
+<li><strong>Leg 2 (optional, other half)</strong>Action: Buy to Open. Type: Put. Expiration: same as leg 1. Strike: 240 put, the first listed strike below $242.53. Order type: Limit, at the bid/ask mid when CRWD reaches $242.53 (last quote $14.30 / $17.35, mid $15.83). Activation Rule: CRWD stock at or above $241.53. Duration: Day.</li>
+</ol>
+<h2>Exits</h2>
+<ul class="exits">
+<li>Sell half of each filled leg when the option is up 50%.</li>
+<li>Exit if CRWD closes the week above 253.5.</li>
+<li>Exit if CRWD trades up to $261.11.</li>
+<li>Take profit at T1 $222.00, or hold for T2 $212.00 or the final target $190.00. Taking profits is your call.</li>
+<li>Time stop: close what is left by Thu Dec 24 by 11:45 AM CT (early close: market shuts at noon CT, options 12:15 PM CT).</li>
+</ul>
+<h2>Next setup</h2>
+<div class="next">Next: watch for a bounce at 190. If it sets up: arm $191.00, optional second limit $184.30, exit if CRWD closes the week below 180, hard stop $174.60, T1 $212.00, T2 $235.00.</div>
+<footer>Education only, not financial advice. CRWD only.</footer>
+</main></body></html>
